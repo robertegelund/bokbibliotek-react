@@ -15,11 +15,8 @@ const BookDataAndSearch = () => {
 
     const bookSearch = (e) => {
         setBooks(
-            books.filter(book => book.title.toLowerCase().includes(e.target.value.toLowerCase())
-        ))   
-
-        if ( (e.target.value === "") )
-            setBooks(knausbooks)
+            knausbooks.filter(knausbook => knausbook.title.toLowerCase().includes(e.target.value.toLowerCase())
+        ))
     }
     
     const growSearch = () => mySearchSection.current.style.width = "28rem"
