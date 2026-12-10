@@ -1,11 +1,7 @@
 .navigation {
-    width: 100vw;
     display: flex;
     justify-content: flex-end;
-    padding: 2rem 5rem;
-    position: absolute;
-    top: 0;
-    left: 0;
+    padding: 2rem 1.6rem;
 }
 
 .bookicon {
@@ -16,24 +12,43 @@
 
 .bookcount {
     height: 1.8rem;
-    width: 1.8rem;
-    background-color: red;
-    border-radius: 50%;
+    min-width: 1.8rem;
+    /* Mørkere rød enn før: hvit tekst må ha kontrast minst 4.5:1 (WCAG 1.4.3) */
+    background-color: #c8102e;
+    color: white;
+    border-radius: 0.9rem;
     position: absolute;
-    top: 1.5rem;
-    right: 17.5rem;
+    top: -0.5rem;
+    left: -0.7rem;
     text-align: center;
     font-size: 1.3rem;
     font-weight: 700;
+    line-height: 1.8rem;
 }
 
 .mylibrary {
+    position: relative;
     display: flex;
     align-items: center;
     font-size: 1.6rem;
+    min-height: 4.4rem;
 }
 
 .bookicon, .mylibrary {
     color: white;
     cursor: pointer;
+}
+
+@media (min-width: 64em) {
+    .navigation {
+        width: 100vw;
+        padding: 2rem 5rem;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .mylibrary {
+        min-height: 0;
+    }
 }
