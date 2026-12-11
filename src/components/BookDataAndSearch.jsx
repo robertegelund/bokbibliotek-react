@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { IoIosSearch, IoMdCloseCircle } from "react-icons/io"
 import BookOverview from "./BookOverview"
 import MyLibrary from "./MyLibrary"
@@ -51,9 +51,15 @@ const BookDataAndSearch = () => {
         if (e.key === "Escape") hideLibrary()
     }
 
-    const addToLibrary = (i) => {
-        setLibraryBooks([...libraryBooks, books[i]])
-        setStatus(`${books[i].title} er lagt til i biblioteket. Du har ${countText(libraryBooks.length + 1)} i biblioteket.`)
+    // Returnerer om boken ble lagt til; samme bok kan bare ligge én gang i biblioteket
+    const addToLibrary = (book) => {
+        if (libraryBooks.includes(book)) {
+            setStatus(`${book.title} er allerede i biblioteket.`)
+            return false
+        }
+        setLibraryBooks([...libraryBooks, book])
+        setStatus(`${book.title} er lagt til i biblioteket. Du har ${countText(libraryBooks.length + 1)} i biblioteket.`)
+        return true
     }
 
     const removeFromLibrary = (i) => {
@@ -70,6 +76,7 @@ const BookDataAndSearch = () => {
             <Navigation
                 showLibrary={showLibrary}
                 bookCount={libraryBooks.length}
+                bookCountText={countText(libraryBooks.length)}
                 libraryOpen={libraryVisible}
                 toggleRef={toggleRef}
                 inert={libraryVisible}
@@ -85,8 +92,8 @@ const BookDataAndSearch = () => {
 
                 <ul className="bookcontainer" aria-label="Bøker">
                     {
-                        books.map( (book, i) =>
-                            <BookOverview key={book.title} number={i} cover={book.cover} published={book.published} title={book.title} addToLibrary={addToLibrary} />
+                        books.map(book =>
+                            <BookOverview key={book.title} cover={book.cover} published={book.published} title={book.title} addToLibrary={() => addToLibrary(book)} />
                     )}
                 </ul>
             </main>
@@ -108,7 +115,7 @@ const BookDataAndSearch = () => {
                 <ul className="librarylist">
                     {
                         libraryBooks.map( (libraryBook, i) =>
-                            <MyLibrary key={i} number={i} cover={libraryBook.cover} title={libraryBook.title} removeFromLibrary={removeFromLibrary} />
+                            <MyLibrary key={libraryBook.title} number={i} cover={libraryBook.cover} title={libraryBook.title} removeFromLibrary={removeFromLibrary} />
                     )}
                 </ul>
             </section>

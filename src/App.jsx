@@ -1,4 +1,3 @@
-import React from 'react'
 import Background from "./components/Background"
 import BookDataAndSearch from "./components/BookDataAndSearch"
 import "./App.css"

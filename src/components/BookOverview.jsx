@@ -1,16 +1,18 @@
-import React, { useState } from "react"
+import { useState } from "react"
 import { IoIosAddCircle } from "react-icons/io"
 import "./BookOverview.css"
 
-const BookOverview = ({ number, cover, title, published, addToLibrary }) => {
-    const [justAdded, setJustAdded] = useState(false)
+const BookOverview = ({ cover, title, published, addToLibrary }) => {
+    // Kort melding over omslaget etter klikk. id endres ved hvert klikk, slik at
+    // elementet monteres på nytt og animasjonen starter på nytt også ved raske klikk.
+    const [notice, setNotice] = useState(null)
     // Som før: etter et museklikk skjules overlegget til musepekeren forlater omslaget
     const [overlaySuppressed, setOverlaySuppressed] = useState(false)
 
     const add = () => {
-        addToLibrary(number)
+        const text = addToLibrary() ? "Lagt til i biblioteket!" : "Allerede i biblioteket"
         setOverlaySuppressed(true)
-        setJustAdded(true)
+        setNotice(prev => ({ text, id: (prev?.id ?? 0) + 1 }))
     }
 
     return(
@@ -28,13 +30,16 @@ const BookOverview = ({ number, cover, title, published, addToLibrary }) => {
                         <IoIosAddCircle aria-hidden="true" focusable="false"/>
                     </button>
                 </div>
-                <div
-                    className={`addedoverlay${justAdded ? " is-visible" : ""}`}
-                    onAnimationEnd={() => setJustAdded(false)}
-                    aria-hidden="true"
-                >
-                    <p className="added">Lagt til i biblioteket!</p>
-                </div>
+                {notice && (
+                    <div
+                        key={notice.id}
+                        className="addedoverlay is-visible"
+                        onAnimationEnd={() => setNotice(null)}
+                        aria-hidden="true"
+                    >
+                        <p className="added">{notice.text}</p>
+                    </div>
+                )}
             </div>
             <h2 className="title">{title}</h2>
             <p className="published"><b>{published}</b></p>

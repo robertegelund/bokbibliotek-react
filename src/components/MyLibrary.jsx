@@ -1,4 +1,3 @@
-import React from "react"
 import { IoMdTrash } from "react-icons/io"
 import "./MyLibrary.css"
 
