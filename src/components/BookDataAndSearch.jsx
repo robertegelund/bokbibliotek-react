@@ -51,9 +51,15 @@ const BookDataAndSearch = () => {
         if (e.key === "Escape") hideLibrary()
     }
 
+    // Returnerer om boken ble lagt til; samme bok kan bare ligge én gang i biblioteket
     const addToLibrary = (book) => {
+        if (libraryBooks.includes(book)) {
+            setStatus(`${book.title} er allerede i biblioteket.`)
+            return false
+        }
         setLibraryBooks([...libraryBooks, book])
         setStatus(`${book.title} er lagt til i biblioteket. Du har ${countText(libraryBooks.length + 1)} i biblioteket.`)
+        return true
     }
 
     const removeFromLibrary = (i) => {
@@ -108,7 +114,7 @@ const BookDataAndSearch = () => {
                 <ul className="librarylist">
                     {
                         libraryBooks.map( (libraryBook, i) =>
-                            <MyLibrary key={i} number={i} cover={libraryBook.cover} title={libraryBook.title} removeFromLibrary={removeFromLibrary} />
+                            <MyLibrary key={libraryBook.title} number={i} cover={libraryBook.cover} title={libraryBook.title} removeFromLibrary={removeFromLibrary} />
                     )}
                 </ul>
             </section>
