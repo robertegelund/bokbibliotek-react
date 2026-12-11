@@ -51,9 +51,9 @@ const BookDataAndSearch = () => {
         if (e.key === "Escape") hideLibrary()
     }
 
-    const addToLibrary = (i) => {
-        setLibraryBooks([...libraryBooks, books[i]])
-        setStatus(`${books[i].title} er lagt til i biblioteket. Du har ${countText(libraryBooks.length + 1)} i biblioteket.`)
+    const addToLibrary = (book) => {
+        setLibraryBooks([...libraryBooks, book])
+        setStatus(`${book.title} er lagt til i biblioteket. Du har ${countText(libraryBooks.length + 1)} i biblioteket.`)
     }
 
     const removeFromLibrary = (i) => {
@@ -85,8 +85,8 @@ const BookDataAndSearch = () => {
 
                 <ul className="bookcontainer" aria-label="Bøker">
                     {
-                        books.map( (book, i) =>
-                            <BookOverview key={book.title} number={i} cover={book.cover} published={book.published} title={book.title} addToLibrary={addToLibrary} />
+                        books.map(book =>
+                            <BookOverview key={book.title} cover={book.cover} published={book.published} title={book.title} addToLibrary={() => addToLibrary(book)} />
                     )}
                 </ul>
             </main>

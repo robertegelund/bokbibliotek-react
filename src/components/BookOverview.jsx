@@ -2,13 +2,13 @@ import React, { useState } from "react"
 import { IoIosAddCircle } from "react-icons/io"
 import "./BookOverview.css"
 
-const BookOverview = ({ number, cover, title, published, addToLibrary }) => {
+const BookOverview = ({ cover, title, published, addToLibrary }) => {
     const [justAdded, setJustAdded] = useState(false)
     // Som før: etter et museklikk skjules overlegget til musepekeren forlater omslaget
     const [overlaySuppressed, setOverlaySuppressed] = useState(false)
 
     const add = () => {
-        addToLibrary(number)
+        addToLibrary()
         setOverlaySuppressed(true)
         setJustAdded(true)
     }
