@@ -76,6 +76,7 @@ const BookDataAndSearch = () => {
             <Navigation
                 showLibrary={showLibrary}
                 bookCount={libraryBooks.length}
+                bookCountText={countText(libraryBooks.length)}
                 libraryOpen={libraryVisible}
                 toggleRef={toggleRef}
                 inert={libraryVisible}

@@ -2,7 +2,7 @@ import React from "react"
 import { IoIosBook } from "react-icons/io"
 import "./Navigation.css"
 
-const Navigation = ({ showLibrary, bookCount, libraryOpen, toggleRef, inert }) => {
+const Navigation = ({ showLibrary, bookCount, bookCountText, libraryOpen, toggleRef, inert }) => {
     return(
         <header className="navigation" inert={inert}>
             <button
@@ -16,7 +16,7 @@ const Navigation = ({ showLibrary, bookCount, libraryOpen, toggleRef, inert }) =
                 <IoIosBook className="bookicon" aria-hidden="true" focusable="false"/>
                 <span className="bookcount" aria-hidden="true">{bookCount}</span>
                 Mitt bibliotek
-                <span className="visually-hidden">, {bookCount} {bookCount === 1 ? "bok" : "bøker"}</span>
+                <span className="visually-hidden">, {bookCountText}</span>
             </button>
         </header>
     )
