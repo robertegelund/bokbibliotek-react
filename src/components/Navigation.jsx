@@ -1,4 +1,3 @@
-import React from "react"
 import { IoIosBook } from "react-icons/io"
 import "./Navigation.css"
 
